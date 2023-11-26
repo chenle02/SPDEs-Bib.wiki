@@ -1,8 +1,7 @@
 # Some setup for Biber
 1. Basic setup for Biber:
 
-```
-
+```latex
 \usepackage[colorlinks=true,
             linkcolor=blue,
             filecolor=magenta,
@@ -32,8 +31,9 @@
 \addbibresource{All.bib}
 ```
 
-2. The following snippet will display the publisher for misc entry type:
-```
+2. The following snippet will display some nonstandard field, such as the publisher, for misc entry type:
+
+```latex
 \DeclareBibliographyDriver{misc}{%
   \usebibmacro{bibindex}%
   \usebibmacro{begentry}%
@@ -54,9 +54,22 @@
 }
 
 ```
+which works for
+```bibtex
+@misc{chen:23:spdes-bib,
+  author        = {Le Chen},
+  title         = {{SPDEs-Bib}: A Comprehensive Bibliography of Stochastic Partial Differential Equations and Related Topics},
+  month         = {nov},
+  year          = {2023},
+  publisher     = {GitHub \& Zenodo},
+  journal       = {GitHub repository},
+  doi           = {10.5281/zenodo.10143431},
+  url           = {https://doi.org/10.5281/zenodo.10143431}
+}
+```
 
 3. The following snippet will clear some fields for all entry types:
-```
+```latex
 \AtEveryBibitem{% Clean up the bibtex rather than editing it
  % \clearfield{doi}
  \clearfield{url}
